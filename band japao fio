@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Bandeira do Japão</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #222;
+    }
+    canvas {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bandeira" width="900" height="600"></canvas>
+
+  <script>
+    const canvas = document.getElementById('bandeira');
+    const ctx = canvas.getContext('2d');
+
+    const largura = canvas.width;
+    const altura = canvas.height;
+    const centroX = largura / 2;
+    const centroY = altura / 2;
+
+    // Retângulo branco (fundo da bandeira)
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, largura, altura);
+
+    // Círculo vermelho (sol) - diâmetro = 3/5 da altura
+    const raio = (altura * 3) / 10; // 3/5 do diâmetro → raio = 3/10 da altura
+
+    ctx.beginPath();
+    ctx.arc(centroX, centroY, raio, 0, Math.PI * 2);
+    ctx.fillStyle = '#bc002d'; // vermelho oficial da bandeira japonesa
+    ctx.fill();
+  </script>
+</body>
+</html>
